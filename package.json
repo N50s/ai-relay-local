@@ -1,0 +1,22 @@
+{
+  "name": "ai-relay-local",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "probe:health": "python3 tools/cc_switch_probe.py health --relay-url http://127.0.0.1:8787",
+    "probe:list": "python3 tools/cc_switch_probe.py list --app all",
+    "probe:dry-run": "python3 tools/cc_switch_probe.py run --app all --dry-run",
+    "probe:run": "python3 tools/cc_switch_probe.py run --app all",
+    "probe:relay:dry-run": "python3 tools/cc_switch_probe.py run --app all --via-relay http://127.0.0.1:8787 --dry-run",
+    "probe:relay": "python3 tools/cc_switch_probe.py run --app all --via-relay http://127.0.0.1:8787",
+    "probe:report": "python3 tools/cc_switch_probe.py report --hours 24",
+    "probe:dashboard": "python3 tools/cc_switch_probe.py dashboard --hours 24 --open",
+    "dashboard": "node server.js",
+    "deploy:ssh": "bash deploy-ssh-client.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
